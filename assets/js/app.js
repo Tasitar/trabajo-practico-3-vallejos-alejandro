@@ -10,10 +10,48 @@ const obtenerPersonajes = async () => {
         const data = await response.json()
 
 
-        return data.slice(0, 10);
+        return data.results.slice(0, 10);
 
     } catch (error) {
-        console.error();
+        console.error("error al obteber personajes", error);
     }
 } 
 
+
+const misPersonajes = async () => {
+    const mostrarPersonajes = await obtenerPersonajes();
+    console.log("aca estan los 10");
+    console.log(mostrarPersonajes);
+};
+
+
+misPersonajes();
+
+
+
+
+
+
+
+
+
+// misPersonajes.forEach(personaje => {
+//     console.log(misPersonajes => {
+//         console.log(`nombre del personaje ${personaje.name}`);
+//     });
+    
+// });
+
+
+// const misPersonajes = async () => {
+//     try {
+
+//         const misPersonajes = obtenerPersonajes();
+
+//     } catch (error) {
+//         console.error();
+//     }
+// };
+
+
+// console.log(misPersonajes);
