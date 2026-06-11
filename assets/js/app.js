@@ -31,14 +31,14 @@ const misPersonajes = async () => {
 
 const renderizarPersonajes = (personajesRender) => {
 sectionCard.innerHTML = " ";
-    const  urlImagenCompleta = `https://cdn.thesimpsonsapi.com/500/character/${personaje.image}`
 
-    personajesRender =  personajes;
 
     personajesRender.forEach(personaje => {
+            const  urlImagenCompleta = `https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}`
+             
         sectionCard.innerHTML += `
             <div class="col-md-4">
-                <div class="card">
+                <div class="card h-100">
                     <img src="${urlImagenCompleta}" class="card-img-top" alt="${personaje.name}">
                     <div class="card-body">
                         <h5 class="card-title">${personaje.name}</h5>
