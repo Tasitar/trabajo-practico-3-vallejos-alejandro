@@ -54,7 +54,7 @@ sectionCard.innerHTML = " ";
             const  urlImagenCompleta = `https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}`
              
         sectionCard.innerHTML += `
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card h-100">
                     <img src="${urlImagenCompleta}" class="card-img-top" alt="${personaje.name}">
                     <div class="card-body">
@@ -128,4 +128,3 @@ sectionCard.addEventListener("click", (e) => {
 inputFiltrarPersonajes.addEventListener("keyup", (event) => {
     if (event.key === "Enter") filtrarPersonajes();
 });
-
