@@ -4,6 +4,21 @@ const sectionCard = document.querySelector("#section-card")
 const inputFiltrarPersonajes = document.querySelector("#input-busqueda")
 const botonBuscar = document.querySelector("#boton-busqueda")
 
+// estos son todos los ID que necesito para el modal
+const modalNombre = document.querySelector("#modal-nombre");
+const modalImagen = document.querySelector("#modal-imagen");
+const modalEdad = document.querySelector("#modal-edad");
+const modalNacimiento = document.querySelector("#modal-nacimiento");
+const modalGenero = document.querySelector("#modal-genero");
+const modalOcupacion = document.querySelector("#modal-ocupacion");
+const modalEstado = document.querySelector("#modal-estado");
+const modalFrase = document.querySelector("#modal-frase");
+
+
+
+
+
+
 let personajes = [];
 
 const obtenerPersonajes = async () => {
@@ -79,7 +94,38 @@ const filtrarPersonajes = () => {
 };
 
 
+const mostrarModal = (personaje) => {
+    modalNombre.innerText = personaje.name;
+    modalImagen.src = `https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}`;
+    modalEdad.innerText = personaje.age || "Desconocida";
+    modalNacimiento.innerText = personaje.birthdate || "Desconocida";
+    modalGenero.innerText = personaje.gender;
+    modalOcupacion.innerText = personaje.occupation;
+    modalEstado.innerText = personaje.status;
+
+    modalFrase.innerText = personaje.phrases && personaje.phrases.length > 0 
+        ? personaje.phrases 
+        : "Sin frases disponibles.";
+
+    const myModal = new bootstrap.Modal(document.getElementById('detalleModal'));
+    myModal.show();
+};
+
+
 botonBuscar.addEventListener("click", filtrarPersonajes);
+
+
+sectionCard.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-id")) {
+        const id = Number(e.target.getAttribute("data-id"));
+        const personaje = personajes.find(p => p.id === id);
+        if (personaje) mostrarModal(personaje);
+    }
+});
+
+
+
 inputFiltrarPersonajes.addEventListener("keyup", (event) => {
     if (event.key === "Enter") filtrarPersonajes();
 });
+
