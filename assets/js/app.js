@@ -54,8 +54,8 @@ sectionCard.innerHTML = " ";
             const  urlImagenCompleta = `https://cdn.thesimpsonsapi.com/500${personaje.portrait_path}`
              
         sectionCard.innerHTML += `
-            <div class="col-md-3">
-                <div class="card h-100">
+            <div class="col-md-3 p-2">
+                <div class="card h-100 bg-light bg-opacity-75 ">
                     <img src="${urlImagenCompleta}" class="card-img-top" alt="${personaje.name}">
                     <div class="card-body">
                         <h5 class="card-title">${personaje.name}</h5>
